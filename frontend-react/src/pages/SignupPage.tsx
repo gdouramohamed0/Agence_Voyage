@@ -23,7 +23,6 @@ export default function SignupPage() {
     try {
       await signup(values);
 
-      // Compte créé avec succès → popup puis redirection
       Modal.success({
         title: "Compte créé avec succès !",
         content: "Vous allez être redirigé vers la page de connexion.",
@@ -36,7 +35,6 @@ export default function SignupPage() {
       const status = err?.response?.status;
 
       if (status === 409) {
-        // Email déjà utilisé → popup d'avertissement
         Modal.warning({
           title: "Compte déjà existant",
           content: "Vous avez déjà un compte avec cette adresse e-mail. Connectez-vous directement.",

@@ -136,7 +136,6 @@ export default function ForgotPasswordPage() {
               </Text>
             </>
           ) : (
-            // Écran de confirmation après envoi
             <Result
               status="success"
               title="Email envoyé !"

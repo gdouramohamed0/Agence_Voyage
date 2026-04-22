@@ -37,7 +37,6 @@ export const googleLogin = async (googleToken: string) => {
   return res.data;
 };
 
-// ⭐ NOUVEAU SERVICE
 export const forgotPassword = async (email: string) => {
   return axios.post(`${API}/forgot-password`, { email });
 };

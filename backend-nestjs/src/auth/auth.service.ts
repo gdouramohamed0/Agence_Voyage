@@ -30,7 +30,6 @@ export class AuthService {
     );
   }
 
-  // REGISTER
   async signup(signupDto: SignUpDto): Promise<any> {
     const { name, email, password } = signupDto;
 
@@ -50,19 +49,16 @@ export class AuthService {
     return { message: 'Compte créé avec succès', user };
   }
 
-  // LOGIN
 async login(loginDto: LoginDto) {
   const { email, password } = loginDto;
 
   const user = await this.usersService.findByEmail(email);
   if (!user) throw new UnauthorizedException('Email ou mot de passe incorrect.');
 
-  // Bloquer la connexion classique pour les comptes Google
   if (user.provider === 'google') {
     throw new UnauthorizedException('Ce compte utilise la connexion Google.');
   }
 
-  // Vérification que le mot de passe existe bien (ne sera jamais null ici grâce au check provider)
   if (!user.password) {
     throw new UnauthorizedException('Email ou mot de passe incorrect.');
   }
@@ -82,7 +78,6 @@ async login(loginDto: LoginDto) {
   };
 }
 
-  // GOOGLE LOGIN
   async googleLogin(token: string) {
     const ticket = await this.googleClient.verifyIdToken({
       idToken: token,
@@ -97,7 +92,6 @@ async login(loginDto: LoginDto) {
     let user = await this.usersService.findByEmail(payload.email);
 
     if (!user) {
-      // Créer le compte automatiquement avec provider = google
       user = await this.usersService.create({
         name: payload.name ?? payload.email,
         email: payload.email,
@@ -119,12 +113,10 @@ async login(loginDto: LoginDto) {
     };
   }
 
-  // FORGOT PASSWORD
   async forgotPassword(email: string): Promise<void> {
     const user = await this.usersService.findByEmail(email);
-    if (!user) return; // Sécurité : ne pas révéler si l'email existe
-
-    if (user.provider === 'google') return; // Pas de reset pour comptes Google
+    if (!user) return; 
+    if (user.provider === 'google') return; 
 
     const token = uuidv4();
     const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
@@ -136,7 +128,6 @@ async login(loginDto: LoginDto) {
     await this.mailService.sendPasswordReset(email, resetUrl);
   }
 
-  // RESET PASSWORD
   async resetPassword(token: string, newPassword: string): Promise<void> {
     const entry = this.resetTokens.get(token);
 
@@ -154,7 +145,6 @@ async login(loginDto: LoginDto) {
     this.resetTokens.delete(token);
   }
 
-  // CREATE ADMIN
   async createAdmin() {
     const adminEmail = this.configService.get<string>('ADMIN_EMAIL');
     const adminPassword = this.configService.get<string>('ADMIN_PASSWORD');

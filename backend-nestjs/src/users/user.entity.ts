@@ -21,7 +21,6 @@ password!: string | null;
   @Column({ nullable: true })
   refreshToken?: string;
 
-  // Pour distinguer les comptes Google des comptes classiques
   @Column({ default: 'local' })
   provider!: string;
 

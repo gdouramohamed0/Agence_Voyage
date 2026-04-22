@@ -1,4 +1,3 @@
-// src/auth/services/password.service.ts
 import { Injectable } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 

@@ -11,7 +11,7 @@ export default function OAuthButtons() {
 
   useEffect(() => {
     window.google.accounts.id.initialize({
-      client_id: "TON_GOOGLE_CLIENT_ID",
+    client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
       callback: handleGoogleResponse,
     });
 

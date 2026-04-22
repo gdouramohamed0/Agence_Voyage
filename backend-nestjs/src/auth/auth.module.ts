@@ -13,7 +13,6 @@ import { MailModule } from '../mail/mail.module';
     UsersModule,
     PassportModule,
     MailModule,
-    // Correction : JWT_SECRET depuis .env au lieu d'être en dur
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
